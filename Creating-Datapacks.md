@@ -1,5 +1,3 @@
-# Creating Datapacks
-
 Many components that make up the economy of Create: Kontor are defined using datapacks. This page shows how a datapack is built.
 
 ## Getting started
