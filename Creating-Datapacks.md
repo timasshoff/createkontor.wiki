@@ -189,4 +189,25 @@ Path: `legal_form_definitions/<name>.json`
 * `employee_salary_factor`: The multiplier on all salaries
 * `max_product_licenses`: The max amount of product licenses
 * `max_open_requests_per_product`: The max amount of open requests per product
-* `max_open_requests_total`: 
+* `max_open_requests_total`: The total max amount of open requests
+* `max_open_orders`: The max amount of open orders
+* `max_open_contracts`: The max amount of open contracts. Contracts are not implemented yet.
+* `max_order_quantity`: The highest possible quantity of items in one order
+* `deadline_factor`: The factor applied to the deadline of orders
+* `max_grid_connection`: The max SU grid connection. This is not implemented yet. Has nothing to do with Power Outlets.
+* `feed_in_license_tier`: The max feed in license tier. This is not implemented yet. Has nothing to do with Power Outlets.
+* `overdraft_limit_in_dollars`: The overdraft loan limit in dollars
+* `bankloan_limit_in_dollars`: The bank loan limit in dollars
+* `auto_accept_requests`: Whether it is possible to auto-accept requests. This is not implemented yet.
+* `logistics_network`: Whether the company can connect a logistics network with a logistics manager.
+* `founder_protection`: Whether a founders protection is applied. This will soften the reputation loss for burst orders.
+* `max_shipping_exits`: The max amount of shipping exits that can be bound to the company
+* `max_properties`: The max amount of properties in chunks that a company can hold (rented or owned)
+* `max_power_outlets`: The max amount of power outlets can be bound to the company
+* `upgrade_requirements`: The requirements to upgrade to this legal form. Can be null.
+* `fee_in_dollars`: The upgrade application fee in dollars
+* `min_net_worth_in_dollars`: The minimum net worth required to upgrade in dollars
+* `min_fulfilled_orders`: The minimum amount of orders that need to have been fulfilled
+* `min_reputation_stars`: The minimum reputation of the entire company needed to upgrade (in stars from 1 to 5)
+* `processing_ticks`: The application processing time in ticks
+* `resting_days`: The amount of days that this application will rest before being cancelled.
