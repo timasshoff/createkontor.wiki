@@ -211,3 +211,64 @@ Path: `legal_form_definitions/<name>.json`
 * `min_reputation_stars`: The minimum reputation of the entire company needed to upgrade (in stars from 1 to 5)
 * `processing_ticks`: The application processing time in ticks
 * `resting_days`: The amount of days that this application will rest before being cancelled.
+
+For "no limit" use `2147483647`.
+
+### Licenses
+
+Product licenses and license bundles.
+
+Path: `license_definitions/<name>.json`
+
+```json
+{
+  "id": "acacia_accessories_bundle",
+  "markets": [
+    "acacia_fence_gate",
+    "acacia_door",
+    "acacia_trapdoor",
+    "create:acacia_window"
+  ],
+  "fee_factor": 0.8,
+  "daily_fraction": 0.1,
+  "revenue_share": 0.1,
+  "min_legal_level": 2
+}
+```
+
+* `id`: The ID of the license
+* `markets`: The markets that this license opens
+* `fee_factor`: (f) Factor on the reference fee of the markets
+* `daily_fraction`: (d) The part of the fee that is charged every day
+* `revenue_share`: (r) The share of the revenue of every fulfilled order that has to be payed
+* `min_legal_level`: The minimum legal level required to obtain this license
+
+The fees are calculated with the following formulas:
+
+```
+daily fee = f × d × (sum of the reference fees of the markets)
+application fee = multiplier × f × (sum of the reference fees)
+revenue share = r × revenue of each fulfilled order
+```
+
+The multiplier of the application fee is set in the server config. Create: Kontor generates licenses for markets that are not covered by any other license. The translation key for the ingame name is `license.createkontor.<id>`. You can add translations using a resource pack (see https://minecraft.wiki/w/Resource_pack).
+
+### Bank loan types
+
+Different types of loans that a company can choose from.
+
+Path: `bank_loan_offers/<name>.json`
+
+```json
+{
+  "id": "bridging",
+  "free_days": 14,
+  "term_days": 3,
+  "term_surcharge": 0.002
+}
+```
+
+* `id`: The id of the offer
+* `free_days`: The amount of free days without interest and repayment
+* `term_days`: The amount of repayment days after the free days
+* `term_surcharge`: Surcharge on the interest rate.
